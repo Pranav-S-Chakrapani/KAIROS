@@ -61,6 +61,7 @@ def _build_merchant_score_payload(merchant_id: str) -> dict:
         "explanation": explanation,
         "explanation_source": explanation_source,
         "offer_accepted": is_offer_accepted(merchant_id),
+        "feature_contributions": scorer.get_feature_contributions(merchant_id),
         "signals": {
             "rolling_7d_avg_inr": feat.rolling_7d_avg,
             "baseline_30d_avg_inr": feat.baseline_30d_avg,

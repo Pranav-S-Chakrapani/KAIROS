@@ -157,3 +157,56 @@ class KairosScorer:
         moment_prob = float(self.moment_model.predict_proba(x_m)[0][1])
         risk_prob = float(self.risk_model.predict_proba(x_r)[0][1])
         return round(moment_prob, 3), round(risk_prob, 3), feat
+
+    def get_feature_contributions(self, merchant_id: str) -> list[dict]:
+        """Return ranked feature contributions using model feature_importances_."""
+        feat = self.features_by_id[merchant_id]
+        m_imp = self.moment_model.feature_importances_
+        r_imp = self.risk_model.feature_importances_
+
+        sales_drop_pct = max(0, int(round((1.0 - feat.last_3d_vs_30d_ratio) * 100)))
+        repay_pct = int(round(feat.repayment_history_ratio * 100))
+
+        def _impact_label(imp: float, positive: bool | None = None) -> str:
+            if positive is True:
+                return "positive impact"
+            if positive is False:
+                return "negative impact"
+            if imp >= 0.30:
+                return "high impact"
+            if imp >= 0.12:
+                return "medium impact"
+            return "low impact"
+
+        contributions = [
+            {
+                "label": f"QR sales -{sales_drop_pct}% vs 30-day baseline",
+                "importance": round(float(m_imp[1]), 3),
+                "impact": _impact_label(float(m_imp[1])),
+            },
+            {
+                "label": f"{repay_pct}% on-time repayment history ({feat.on_time_repayments} on-time, {feat.missed_repayments} missed)",
+                "importance": round(float(r_imp[0]), 3),
+                "impact": _impact_label(
+                    float(r_imp[0]), positive=feat.repayment_history_ratio > 0.72
+                ),
+            },
+            {
+                "label": f"{feat.days_to_typical_restock} days to typical restock ({feat.dip_cycle_days}-day cycle)",
+                "importance": round(float(m_imp[3]), 3),
+                "impact": _impact_label(float(m_imp[3])),
+            },
+            {
+                "label": f"7-day rolling avg ₹{int(round(feat.rolling_7d_avg)):,} vs ₹{int(round(feat.baseline_30d_avg)):,} baseline",
+                "importance": round(float(m_imp[0]), 3),
+                "impact": _impact_label(float(m_imp[0])),
+            },
+            {
+                "label": f"{feat.days_since_last_dip} days since last significant dip",
+                "importance": round(float(m_imp[2]), 3),
+                "impact": _impact_label(float(m_imp[2])),
+            },
+        ]
+
+        contributions.sort(key=lambda c: c["importance"], reverse=True)
+        return contributions

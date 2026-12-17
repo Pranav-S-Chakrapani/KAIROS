@@ -14,6 +14,12 @@ export interface MerchantSignals {
   dip_cycle_days: number;
 }
 
+export interface FeatureContribution {
+  label: string;
+  importance: number;
+  impact: string;
+}
+
 export interface MerchantScore {
   merchant_id: string;
   name: string;
@@ -28,6 +34,7 @@ export interface MerchantScore {
   explanation: string;
   explanation_source: string;
   offer_accepted: boolean;
+  feature_contributions?: FeatureContribution[];
   signals: MerchantSignals;
 }
 

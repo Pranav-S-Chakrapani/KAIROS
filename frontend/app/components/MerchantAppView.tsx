@@ -140,7 +140,10 @@ export function MerchantAppView({
 
             {/* Animated Offer / Gateway Card */}
             {selectedMerchant.decision === "AUTO_APPROVE" && (
-              <div className="rounded-[14px] p-4 border border-[#1f7a5c]/30 bg-[#e4f5ee] shadow-sm transition-all duration-300">
+              <div
+                key={`offer-${selectedMerchant.merchant_id}`}
+                className="kairos-offer-enter rounded-[14px] p-4 border border-[#1f7a5c]/30 bg-[#e4f5ee] shadow-sm"
+              >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#1f7a5c]">
                     PRE-APPROVED RESTOCK CREDIT

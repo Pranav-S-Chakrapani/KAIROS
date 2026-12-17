@@ -2,7 +2,28 @@
 
 > *"Credit that finds the moment, not the application."*
 
-KAIROS is a hackathon demo (Paytm Theme 3: Credit) that continuously reads synthetic merchant QR settlement signals, detects pre-restock cash-flow dips before a merchant would ever apply for a loan, scores the moment and repayment risk using scikit-learn, enforces a code-level **Decision Gateway**, and surfaces an explainable, plain-language credit offer inside a Paytm-style merchant app.
+**KAIROS** is an embedded credit-moment engine built for Paytm Theme 3 (Credit). Instead of waiting for a small merchant to realize they are short on cash and fill out a loan application, KAIROS continuously reads daily QR settlement signals, detects pre-restock cash-flow dips before inventory runs out, scores both credit-moment likelihood and repayment risk using scikit-learn, enforces a code-level **Decision Gateway** (auto-approving high-confidence cases while routing low-confidence cases to Manual Underwriting), and surfaces an explainable, plain-language offer directly inside the merchant's app.
+
+*(All merchant and transaction data is 100% synthetic.)*
+
+---
+
+## Product Walkthrough
+
+### 1. Merchant App — Pre-Approved Credit Moment ("Meera's Store")
+![Merchant App Offer](demo/screenshots/01-merchant-app-offer.png)
+
+### 2. One-Tap Acceptance
+![Merchant App Accepted](demo/screenshots/02-merchant-app-accepted.png)
+
+### 3. Judge / Internal Dashboard
+![Judge Dashboard](demo/screenshots/03-judge-dashboard.png)
+
+### 4. Decision Gateway Governance Flow
+![Decision Gateway Flow](demo/screenshots/04-decision-gateway-flow.png)
+
+### 5. Signal Explainability & Manual Underwriting
+![Manual Review Explainability](demo/screenshots/05-manual-review-explainability.png)
 
 ---
 
@@ -29,44 +50,32 @@ KAIROS is a hackathon demo (Paytm Theme 3: Credit) that continuously reads synth
 
 ---
 
-## Setup & Run
+## Quick Start
 
 ### 1. Environment Variables
-Copy `.env.example` to `.env` and add your Gemini API key:
 ```bash
 cp .env.example .env
-# Edit .env and set GEMINI_API_KEY=...
+# Set GEMINI_API_KEY=... (or set DEMO_MODE=true for offline/stage demos)
 ```
-*(If `GEMINI_API_KEY` is omitted, KAIROS uses a deterministic plain-language fallback so the demo still runs offline.)*
 
 ### 2. Generate Synthetic Data
 ```bash
 python data/generate.py
 ```
-Outputs `data/merchants.json` (50 merchants) and `data/transactions.csv` (4,500 daily QR settlement rows).
 
 ### 3. Start Backend (FastAPI)
 ```bash
 cd backend
 pip install -r requirements.txt
-python -m pytest -v          # Run Decision Gateway unit tests
-uvicorn main:app --reload    # Runs on http://localhost:8000
+python -m pytest -v
+uvicorn main:app --reload
 ```
 
 ### 4. Start Frontend (Next.js)
 ```bash
 cd frontend
 npm install
-npm run dev                  # Runs on http://localhost:3000
+npm run dev
 ```
 
----
-
-## Golden Demo Path ("Meera's Store")
-
-1. Open `http://localhost:3000` — **Merchant App** view loads **Meera's Store** (`meera-store-001`) by default.
-2. Observe the 30-day QR settlement chart with the engineered **pre-restock dip** highlighted in orange (`#c85a28`).
-3. See the pre-approved **₹15,000** offer card with the plain-language explanation and click **Accept in one tap** (simulated acceptance persisted in SQLite).
-4. Switch to **Judge / Internal Dashboard** in the top bar:
-   - Click **Show Decision Gateway Flow** to display the `Signal → Detect → Score → Match → Gateway → Branch A/B` diagram.
-   - Filter by **MANUAL REVIEW** and click any merchant (e.g., *Singhania Textiles*) to inspect the exact signals and governance rule that routed it to Manual Underwriting instead of auto-approving.
+Open `http://localhost:3000` — **Meera's Store** loads by default as the Golden Demo merchant. See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for the 90-second stage walkthrough and [demo/backup.mp4](demo/backup.mp4) for the recorded demo.

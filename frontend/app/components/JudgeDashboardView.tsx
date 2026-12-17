@@ -213,6 +213,42 @@ export function JudgeDashboardView({
                 </p>
               </div>
 
+              {inspected.feature_contributions && inspected.feature_contributions.length > 0 && (
+                <div className="rounded-[12px] p-3.5 border border-slate-200 bg-white">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 mb-2">
+                    RANKED FEATURE CONTRIBUTIONS (MODEL)
+                  </div>
+                  <ul className="space-y-2">
+                    {inspected.feature_contributions.map((fc, idx) => {
+                      const badgeStyle =
+                        fc.impact === "positive impact"
+                          ? "bg-[#e4f5ee] text-[#1f7a5c]"
+                          : fc.impact === "negative impact" || fc.impact === "high impact"
+                          ? "bg-[#fdeee1] text-[#c85a28]"
+                          : "bg-[#eaf0fb] text-[#1d3a6e]";
+                      return (
+                        <li
+                          key={fc.label}
+                          className="flex items-center justify-between gap-2 text-xs"
+                        >
+                          <span className="text-[#13213f] font-medium">
+                            <span className="font-mono text-slate-400 mr-1.5">
+                              #{idx + 1}
+                            </span>
+                            {fc.label}
+                          </span>
+                          <span
+                            className={`shrink-0 px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold ${badgeStyle}`}
+                          >
+                            {fc.impact}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-[10px] border border-slate-200">
                   <div className="text-slate-500">7-Day Rolling Avg</div>
