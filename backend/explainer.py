@@ -102,8 +102,9 @@ def generate_explanation(
     if cached:
         return cached
 
+    demo_mode = os.getenv("DEMO_MODE", "").strip().lower() in {"1", "true", "yes"}
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if api_key and api_key != "your_gemini_api_key_here":
+    if not demo_mode and api_key and api_key != "your_gemini_api_key_here":
         try:
             client = genai.Client(api_key=api_key)
             prompt = (
