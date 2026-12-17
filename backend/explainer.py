@@ -120,7 +120,7 @@ def generate_explanation(
                 f"and our team is doing a quick manual check before confirming."
             )
             response = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash-lite",
                 contents=prompt,
             )
             text = (response.text or "").strip()
