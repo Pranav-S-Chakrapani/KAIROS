@@ -39,3 +39,43 @@ body {
 .kairos-offer-enter {
   animation: kairosOfferSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* Subtle pitch-deck dot-grid background */
+.kairos-bg-grid {
+  background-color: #f6f8fc;
+  background-image: radial-gradient(rgba(19, 33, 63, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Layered shadows for depth */
+.kairos-shadow-card {
+  box-shadow:
+    0 1px 2px rgba(19, 33, 63, 0.06),
+    0 8px 24px -4px rgba(19, 33, 63, 0.07);
+}
+
+.kairos-shadow-hero {
+  box-shadow:
+    0 2px 6px rgba(19, 33, 63, 0.08),
+    0 16px 36px -6px rgba(31, 122, 92, 0.18);
+}
+
+/* Spring-like entrance for the hero offer card */
+@keyframes kairosOfferSpring {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kairos-offer-enter {
+  animation: kairosOfferSpring 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

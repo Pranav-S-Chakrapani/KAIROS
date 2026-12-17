@@ -39,35 +39,35 @@ export function JudgeDashboardView({
       {/* Top KPI Row + Gateway Toggle */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-1">
-          <div className="bg-white rounded-[14px] border border-slate-200 p-4 shadow-sm">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+          <div className="bg-white/80 rounded-[12px] border border-slate-200/80 p-4">
+            <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
               TOTAL MERCHANTS
             </div>
-            <div className="text-2xl font-bold text-[#13213f] mt-1">
+            <div className="text-2xl font-bold tabular-nums text-[#13213f] mt-1">
               {merchants.length}
             </div>
           </div>
-          <div className="bg-[#e4f5ee] rounded-[14px] border border-[#1f7a5c]/20 p-4 shadow-sm">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-[#1f7a5c]">
+          <div className="bg-[#e4f5ee] rounded-[16px] border-2 border-[#1f7a5c]/35 border-l-4 border-l-[#1f7a5c] kairos-shadow-card p-4">
+            <div className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#1f7a5c]">
               AUTO-APPROVED
             </div>
-            <div className="text-2xl font-bold text-[#13213f] mt-1">
+            <div className="text-3xl font-extrabold tracking-tight tabular-nums text-[#13213f] mt-1">
               {autoCount}
             </div>
           </div>
-          <div className="bg-[#fdeee1] rounded-[14px] border border-[#c85a28]/20 p-4 shadow-sm">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-[#c85a28]">
+          <div className="bg-[#fdeee1] rounded-[16px] border-2 border-[#c85a28]/35 border-l-4 border-l-[#c85a28] kairos-shadow-card p-4">
+            <div className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#c85a28]">
               MANUAL REVIEW
             </div>
-            <div className="text-2xl font-bold text-[#13213f] mt-1">
+            <div className="text-3xl font-extrabold tracking-tight tabular-nums text-[#13213f] mt-1">
               {manualCount}
             </div>
           </div>
-          <div className="bg-[#eaf0fb] rounded-[14px] border border-[#1d3a6e]/20 p-4 shadow-sm">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-[#1d3a6e]">
+          <div className="bg-white/80 rounded-[12px] border border-slate-200/80 p-4">
+            <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
               NO OFFER
             </div>
-            <div className="text-2xl font-bold text-[#13213f] mt-1">
+            <div className="text-2xl font-bold tabular-nums text-slate-500 mt-1">
               {noOfferCount}
             </div>
           </div>

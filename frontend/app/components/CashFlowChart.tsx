@@ -33,6 +33,7 @@ export function CashFlowChart({ series, baseline30d }: CashFlowChartProps) {
     height - padY - ((val - minVal) / range) * (height - padY * 2);
 
   const points = series.map((p, i) => `${getX(i)},${getY(p.qr_settlement_inr)}`).join(" ");
+  const areaPoints = `${getX(0)},${height - padY} ${points} ${getX(series.length - 1)},${height - padY}`;
   const baselineY = getY(baseline30d);
 
   // Find contiguous dip indices for highlight band
@@ -48,22 +49,47 @@ export function CashFlowChart({ series, baseline30d }: CashFlowChartProps) {
         role="img"
         aria-label="30-day QR settlement cash-flow chart"
       >
+        <defs>
+          <linearGradient id="kairosLineGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1d3a6e" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#1d3a6e" stopOpacity="0.0" />
+          </linearGradient>
+        </defs>
+
         {/* Highlight band for dip days */}
         {dipIndices.length > 0 && (
-          <rect
-            x={getX(dipIndices[0]) - 4}
-            y={padY - 6}
-            width={
-              Math.max(
-                10,
-                getX(dipIndices[dipIndices.length - 1]) - getX(dipIndices[0]) + 8
-              )
-            }
-            height={height - padY * 2 + 12}
-            rx={6}
-            fill="#fdeee1"
-          />
+          <g>
+            <rect
+              x={getX(dipIndices[0]) - 6}
+              y={padY - 6}
+              width={
+                Math.max(
+                  14,
+                  getX(dipIndices[dipIndices.length - 1]) - getX(dipIndices[0]) + 12
+                )
+              }
+              height={height - padY * 2 + 12}
+              rx={6}
+              fill="#fdeee1"
+              stroke="#c85a28"
+              strokeOpacity={0.25}
+              strokeWidth={1}
+            />
+            <text
+              x={getX(dipIndices[0]) - 2}
+              y={padY + 6}
+              fontSize="8.5"
+              fontWeight="700"
+              fill="#c85a28"
+              fontFamily="var(--font-mono), monospace"
+            >
+              DIP
+            </text>
+          </g>
         )}
+
+        {/* Gradient area under line */}
+        <polygon fill="url(#kairosLineGrad)" points={areaPoints} />
 
         {/* 30-day baseline */}
         <line

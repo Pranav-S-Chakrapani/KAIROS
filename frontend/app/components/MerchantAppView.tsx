@@ -36,11 +36,11 @@ export function MerchantAppView({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       {/* Left column: Demo Controls & Context */}
       <div className="lg:col-span-5 space-y-5">
-        <div className="bg-white rounded-[14px] border border-slate-200 shadow-sm p-6">
+        <div className="bg-white rounded-[16px] border border-slate-200/80 kairos-shadow-card p-6">
           <p className="font-mono text-[11px] uppercase tracking-widest text-[#c85a28] font-semibold">
             MERCHANT SIMULATOR
           </p>
-          <h2 className="text-xl font-bold text-[#13213f] mt-1">
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#13213f] mt-1">
             In-App Credit Moment
           </h2>
           <p className="text-sm text-slate-600 mt-2">
@@ -72,19 +72,19 @@ export function MerchantAppView({
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-3">
-            <div className="rounded-[12px] bg-[#eaf0fb] p-3.5">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-[#1d3a6e]">
+            <div className="rounded-[12px] bg-[#eaf0fb] border border-[#1d3a6e]/15 p-3.5">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-[#1d3a6e] font-semibold">
                 Moment Score
               </div>
-              <div className="text-2xl font-bold text-[#13213f] mt-0.5">
+              <div className="text-3xl font-extrabold tracking-tight tabular-nums text-[#13213f] mt-1">
                 {(selectedMerchant.moment_score * 100).toFixed(0)}%
               </div>
             </div>
-            <div className="rounded-[12px] bg-[#eaf0fb] p-3.5">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-[#1d3a6e]">
+            <div className="rounded-[12px] bg-[#eaf0fb] border border-[#1d3a6e]/15 p-3.5">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-[#1d3a6e] font-semibold">
                 Risk Score
               </div>
-              <div className="text-2xl font-bold text-[#13213f] mt-0.5">
+              <div className="text-3xl font-extrabold tracking-tight tabular-nums text-[#13213f] mt-1">
                 {(selectedMerchant.risk_score * 100).toFixed(0)}%
               </div>
             </div>
@@ -92,28 +92,42 @@ export function MerchantAppView({
         </div>
       </div>
 
-      {/* Right column: Phone Frame Mock */}
+      {/* Right column: Realistic Device Chrome */}
       <div className="lg:col-span-7 flex justify-center">
-        <div className="w-full max-w-[390px] rounded-[36px] border-[8px] border-[#13213f] bg-[#f8fafc] shadow-2xl overflow-hidden">
-          {/* Phone Status Bar */}
-          <div className="bg-[#13213f] text-white px-6 pt-3 pb-4">
-            <div className="flex items-center justify-between text-[11px] font-mono opacity-80 mb-3">
-              <span>9:41 AM</span>
-              <span>KAIROS · PAYTM BIZ</span>
-              <span>5G</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-xs text-slate-300">{selectedMerchant.category}</div>
-                <div className="text-lg font-bold tracking-tight">
-                  {selectedMerchant.name}
-                </div>
+        <div className="w-full max-w-[396px] rounded-[46px] p-[10px] bg-gradient-to-b from-[#1e2d4f] to-[#0d172e] shadow-[0_24px_60px_-12px_rgba(19,33,63,0.42)]">
+          <div className="rounded-[38px] bg-[#f6f8fc] overflow-hidden flex flex-col">
+            {/* Phone Status Bar + Dynamic Island */}
+            <div className="bg-[#13213f] text-white px-6 pt-3 pb-4 relative">
+              <div className="mx-auto w-24 h-5 rounded-full bg-black/80 mb-2.5 flex items-center justify-end px-2">
+                <span className="w-2 h-2 rounded-full bg-[#1d3a6e]" />
               </div>
-              <span className="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase bg-white/15 text-white">
-                {selectedMerchant.city}
-              </span>
+              <div className="flex items-center justify-between text-[11px] font-mono opacity-85 mb-3">
+                <span className="font-semibold">9:41</span>
+                <span className="tracking-wider text-[10px]">PAYTM BIZ · KAIROS</span>
+                <span className="flex items-center gap-1.5">
+                  <span className="inline-flex items-end gap-[1.5px] h-2.5">
+                    <span className="w-[2px] h-1 bg-white rounded-xs" />
+                    <span className="w-[2px] h-1.5 bg-white rounded-xs" />
+                    <span className="w-[2px] h-2 bg-white rounded-xs" />
+                    <span className="w-[2px] h-2.5 bg-white rounded-xs" />
+                  </span>
+                  <span className="w-4 h-2.5 rounded-[3px] border border-white/80 p-[1px] flex items-center">
+                    <span className="w-full h-full bg-[#1f7a5c] rounded-[1px]" />
+                  </span>
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-xs text-slate-300 font-medium">{selectedMerchant.category}</div>
+                  <div className="text-lg font-extrabold tracking-tight">
+                    {selectedMerchant.name}
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase bg-white/15 text-white">
+                  {selectedMerchant.city}
+                </span>
+              </div>
             </div>
-          </div>
 
           {/* Phone Body */}
           <div className="p-4 space-y-4">
@@ -142,7 +156,7 @@ export function MerchantAppView({
             {selectedMerchant.decision === "AUTO_APPROVE" && (
               <div
                 key={`offer-${selectedMerchant.merchant_id}`}
-                className="kairos-offer-enter rounded-[14px] p-4 border border-[#1f7a5c]/30 bg-[#e4f5ee] shadow-sm"
+                className="kairos-offer-enter rounded-[18px] p-4 border-2 border-[#1f7a5c]/35 bg-[#e4f5ee] kairos-shadow-hero"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#1f7a5c]">
@@ -153,23 +167,23 @@ export function MerchantAppView({
                   </span>
                 </div>
 
-                <div className="text-2xl font-bold text-[#13213f] mt-2">
+                <div className="text-3xl font-extrabold tracking-tight tabular-nums text-[#13213f] mt-2">
                   ₹{selectedMerchant.offer_amount_inr.toLocaleString("en-IN")}
                 </div>
 
-                <p className="text-xs text-[#13213f] leading-relaxed mt-2 bg-white/70 rounded-[10px] p-2.5">
+                <p className="text-xs text-[#13213f] leading-relaxed mt-2 bg-white/80 rounded-[10px] p-2.5">
                   {selectedMerchant.explanation}
                 </p>
 
                 {selectedMerchant.offer_accepted ? (
-                  <div className="mt-3 w-full py-2.5 rounded-[10px] bg-[#1f7a5c] text-white text-center text-sm font-semibold">
+                  <div className="mt-3 w-full py-2.5 rounded-[12px] bg-[#1f7a5c] text-white text-center text-sm font-semibold">
                     ✓ Credited to Settlement Account
                   </div>
                 ) : (
                   <button
                     onClick={handleAccept}
                     disabled={accepting}
-                    className="mt-3 w-full py-2.5 rounded-[10px] bg-[#c85a28] hover:bg-[#b04d20] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+                    className="mt-3 w-full py-2.5 rounded-[12px] bg-[#c85a28] hover:bg-[#b04d20] hover:scale-[1.015] active:scale-[0.985] text-white text-sm font-bold shadow-[0_4px_14px_rgba(200,90,40,0.35)] hover:shadow-[0_6px_18px_rgba(200,90,40,0.45)] transition-all duration-150 cursor-pointer disabled:opacity-60"
                   >
                     {accepting ? "Processing..." : "Accept in one tap"}
                   </button>
@@ -198,6 +212,11 @@ export function MerchantAppView({
                 </p>
               </div>
             )}
+          </div>
+          {/* Home Indicator Bar */}
+          <div className="pb-2.5 pt-1 flex justify-center">
+            <div className="w-28 h-1 rounded-full bg-[#13213f]/25" />
+          </div>
           </div>
         </div>
       </div>
